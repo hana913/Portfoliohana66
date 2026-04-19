@@ -1,0 +1,579 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hana · Professional Web Developer Portfolio</title>
+  <!-- Preconnect for performance & modern fallback fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      background-color: #ffffff;
+      color: #111827;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* typography */
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      border-left: 5px solid #2563eb;
+      padding-left: 1rem;
+    }
+
+    .section-sub {
+      color: #4b5563;
+      max-width: 720px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* header & nav */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(145deg, #1e293b, #2563eb);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1f2937;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+
+    /* hero section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 3rem 0 4rem 0;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: #1e40af;
+      font-weight: 500;
+      padding: 0.25rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #374151;
+      margin: 1.5rem 0;
+      max-width: 550px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: #2563eb;
+      color: white;
+      padding: 0.75rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+    }
+
+    .btn-outline {
+      border: 1.5px solid #cbd5e1;
+      background: transparent;
+      padding: 0.75rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #1f2937;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: #2563eb;
+      color: #2563eb;
+      background: #f8fafc;
+    }
+
+    .hero-stats {
+      flex: 0.8;
+      background: #f9fafb;
+      border-radius: 2rem;
+      padding: 2rem;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+    }
+
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    /* about section */
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      background: #ffffff;
+      border-radius: 2rem;
+      margin: 2rem 0 3rem 0;
+    }
+
+    .about-text {
+      flex: 2;
+    }
+
+    .about-text p {
+      margin-bottom: 1.25rem;
+      color: #2d3a4b;
+    }
+
+    .info-list {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .info-list li {
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .info-list strong {
+      min-width: 90px;
+      color: #0f172a;
+    }
+
+    /* skills pills */
+    .skills-section {
+      background: #f8fafc;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .pill {
+      background: white;
+      border-radius: 40px;
+      padding: 0.5rem 1.2rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s;
+    }
+
+    .pill:hover {
+      border-color: #2563eb;
+      transform: translateY(-2px);
+    }
+
+    /* projects grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      padding: 1.6rem;
+      transition: all 0.25s ease;
+      border: 1px solid #edf2f7;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: #cbdffc;
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.08);
+    }
+
+    .project-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .project-tag {
+      background: #eef2ff;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #1e40af;
+    }
+
+    /* contact & footer */
+    .contact-section {
+      background: linear-gradient(145deg, #f9fafb, #ffffff);
+      border-radius: 2rem;
+      padding: 2.5rem;
+      margin: 3rem 0 2rem;
+      text-align: center;
+      border: 1px solid #eef2ff;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    .contact-link {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2563eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.2s;
+    }
+
+    .contact-link:hover {
+      color: #1e3a8a;
+      transform: translateX(3px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0 3rem;
+      border-top: 1px solid #eef2ff;
+      margin-top: 2rem;
+      color: #5b6e8c;
+    }
+
+    /* responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 24px;
+      }
+      h1 {
+        font-size: 2.4rem;
+      }
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hero {
+        flex-direction: column;
+      }
+      .hero-stats {
+        width: 100%;
+      }
+      h2 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Navigation -->
+    <div class="navbar">
+      <div class="logo">HANA.DEV</div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Work</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="hero-badge">✦ Senior Web Developer</span>
+          <h1>Crafting digital<br>experiences with<br>precision & code</h1>
+          <p>I’m Hana — architecting responsive, accessible, and high-performance web applications for modern businesses.</p>
+          <div class="btn-group">
+            <a href="#projects" class="btn-primary">View projects →</a>
+            <a href="#contact" class="btn-outline">Let’s connect</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-number">5+</div>
+            <div>Years of exp.</div>
+          </div>
+          <div>
+            <div class="stat-number">28+</div>
+            <div>Projects shipped</div>
+          </div>
+          <div>
+            <div class="stat-number">100%</div>
+            <div>Client focus</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section - Professional full bio -->
+    <section id="about">
+      <h2>About me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Hi, I'm <strong>Hana</strong> — a professional front-end architect and full-stack developer with a passion for design systems, performance, and clean UI/UX. Over the past 5 years, I have collaborated with startups, agencies, and enterprise teams to build scalable web solutions that deliver measurable results.</p>
+          <p>My approach combines modern frameworks (React, Vue, Node.js) with semantic HTML, accessibility standards, and pixel-perfect implementation. I don't just write code — I build experiences that users love and clients trust.</p>
+          <p>Currently focused on <strong>headless architectures</strong> and <strong>performance optimization</strong>. I also mentor junior developers and contribute to open-source tooling.</p>
+          <ul class="info-list">
+            <li><strong>📍 Based:</strong> San Francisco / Remote</li>
+            <li><strong>🎓 Education:</strong> BSc in Computer Science · Web Engineering</li>
+            <li><strong>⚡ Core values:</strong> Accessibility, responsive design, test-driven development</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Expertise -->
+    <section id="skills">
+      <div class="skills-section">
+        <h2 style="border-left-color: #2563eb; margin-bottom: 1rem;">Technical mastery</h2>
+        <div class="skill-pills">
+          <span class="pill">React.js</span>
+          <span class="pill">Next.js</span>
+          <span class="pill">TypeScript</span>
+          <span class="pill">Tailwind CSS</span>
+          <span class="pill">Node.js / Express</span>
+          <span class="pill">Vue 3</span>
+          <span class="pill">GraphQL</span>
+          <span class="pill">REST APIs</span>
+          <span class="pill">Git & CI/CD</span>
+          <span class="pill">Figma to code</span>
+          <span class="pill">Jest / Vitest</span>
+          <span class="pill">Prisma / MongoDB</span>
+          <span class="pill">Vercel / Netlify</span>
+          <span class="pill">Web Accessibility (WCAG)</span>
+        </div>
+        <div style="margin-top: 2rem;">
+          <p style="color: #2c3e50;"><strong>✦ Beyond code:</strong> Agile workflows, code reviews, performance audits (Lighthouse), cross-browser compatibility, and team collaboration.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects - Full portfolio work -->
+    <section id="projects">
+      <h2>Selected work</h2>
+      <p class="section-sub">Real-world projects that showcase my expertise in modern web development and user-centric design.</p>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-icon">📊</div>
+          <h3>Analytics Dashboard</h3>
+          <p>Interactive dashboard for real-time metrics with custom data visualization, role-based access, and dark mode. Built with React, Recharts, and Tailwind.</p>
+          <div class="project-tags">
+            <span class="project-tag">React</span>
+            <span class="project-tag">D3</span>
+            <span class="project-tag">Context API</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon">🛍️</div>
+          <h3>EcoMarketplace</h3>
+          <p>Full-stack e-commerce platform with cart, Stripe integration, and product filtering. Optimized performance score of 98+ on Lighthouse.</p>
+          <div class="project-tags">
+            <span class="project-tag">Next.js</span>
+            <span class="project-tag">Node.js</span>
+            <span class="project-tag">MongoDB</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon">🎨</div>
+          <h3>Design System UI</h3>
+          <p>Component library and documentation used by 3+ product teams. Includes theming, accessibility-first components, and Storybook integration.</p>
+          <div class="project-tags">
+            <span class="project-tag">Vue 3</span>
+            <span class="project-tag">Storybook</span>
+            <span class="project-tag">SCSS</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon">📱</div>
+          <h3>Fintech Mobile Web</h3>
+          <p>Progressive Web App (PWA) for personal finance tracking, offline support, and secure authentication. Used by 2k+ active users.</p>
+          <div class="project-tags">
+            <span class="project-tag">React Native Web</span>
+            <span class="project-tag">Firebase</span>
+            <span class="project-tag">PWA</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon">📰</div>
+          <h3>Headless CMS Blog</h3>
+          <p>Enterprise blog solution using Sanio + Next.js with dynamic routing, SEO optimization, and preview mode for editors.</p>
+          <div class="project-tags">
+            <span class="project-tag">Next.js</span>
+            <span class="project-tag">GraphQL</span>
+            <span class="project-tag">Sanity</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon">🤖</div>
+          <h3>AI Support Assistant</h3>
+          <p>Chatbot widget integrated with OpenAI API, real-time typing simulation, and conversation history stored via localStorage.</p>
+          <div class="project-tags">
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">Express</span>
+            <span class="project-tag">OpenAI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & professional info -->
+    <section id="contact">
+      <div class="contact-section">
+        <h2 style="border-left: none; text-align: center; padding-left: 0;">Let's build something remarkable</h2>
+        <p style="max-width: 550px; margin: 0 auto 1rem auto; color: #2d3e50;">Open for freelance collaborations, full-time opportunities, or technical consulting. I reply within 24 hours.</p>
+        <div class="contact-links">
+          <a href="mailto:hello@hana.dev" class="contact-link">📧 hello@hana.dev</a>
+          <a href="#" class="contact-link">💼 LinkedIn / Hana</a>
+          <a href="#" class="contact-link">🐙 GitHub / hana-codes</a>
+          <a href="#" class="contact-link">📞 +1 (415) 867·5309</a>
+        </div>
+        <p style="margin-top: 1.8rem; font-size: 0.9rem;">📍 Remote · Available for EST / CET / PST timezones</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 Hana — Professional Web Developer Portfolio. Built with HTML/CSS, crafted for clarity & performance.</p>
+      <p style="margin-top: 0.5rem; font-size: 0.85rem;">✨ Accessibility first · modern stack · pixel perfect ✨</p>
+    </footer>
+  </div>
+
+  <!-- Smooth scroll for anchor links (optional, but professional) -->
+  <script>
+    (function() {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href');
+          if (targetId === "#" || targetId === "") return;
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            e.preventDefault();
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+```
+
+
+
+
+
+
+
+
+
+
+
